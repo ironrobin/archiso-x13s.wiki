@@ -16,4 +16,5 @@ mkdir -p /mnt/{boot,home,var/log,var/cache}
 mount -o $FLAGS,subvol=@home /dev/nvme0n1p4 /mnt/home
 mount -o $FLAGS,subvol=@log /dev/nvme0n1p4 /mnt/var/log
 mount -o $FLAGS,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
+mount /dev/nvme0n1p1 /mnt/boot
 ```
