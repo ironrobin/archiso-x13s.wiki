@@ -6,4 +6,14 @@ btrfs su cr /mnt/@
 btrfs su cr /mnt/@home
 btrfs su cr /mnt/@log
 btrfs su cr /mnt/@cache
+umount /mnt
+```
+3. Mount Subvolumes
+```
+FLAGS=defaults,compress=lzo,noatime,commit=120
+mount -o $FLAGS,subvol=@ /dev/nvme0n1p4 /mnt
+mkdir -p /mnt/{boot,home,var/log,var/cache}
+mount -o $FLAGS,subvol=@home /dev/nvme0n1p4 /mnt/home
+mount -o $FLAGS,subvol=@log /dev/nvme0n1p4 /mnt/var/log
+mount -o $FLAGS,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
 ```
