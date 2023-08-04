@@ -36,7 +36,7 @@ ironrobin-setup
         1. `parted /dev/nvme0n1`
         2. `mkpart "root partition" ext4 125GB 100%`
         3. `quit`
-        4. Create filesystem: `mkfs.ext4 /dev/nvme0n1p4`
+        4. Create filesystem: `mkfs.ext4 /dev/nvme0n1p4` (this is for ext4. if you want btrfs, follow [these steps](https://github.com/ironrobin/archiso-x13s/wiki/BTRFS-Setup))
 11. Mount the new root partition and EFI partition
     1. `mount /dev/nvme0n1p4 /mnt`
     2. `mkdir /mnt/boot`
