@@ -23,6 +23,9 @@ They support ARM64, too. So let's see if we can get their installer script runni
 ```
 pacman-key --recv-keys 6ED02751500A833A --keyserver pgp.mit.edu
 pacman-key --lsign-key 6ED02751500A833A
+
+# Or just run the setup script
+ironrobin-setup
 ```
 9. Sync repos `pacman -Sy`
 10. Prepare root partition on internal storage device:
