@@ -16,5 +16,5 @@ On x86:
 Back on x13s:
 
 8. Run FEXBash `FEXBash`
-9. Run the emulator `mupen64plus --version`
+9. Run the N64 emulator `mupen64plus --version`
 10. That's it!
