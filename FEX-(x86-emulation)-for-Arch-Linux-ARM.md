@@ -1,5 +1,7 @@
 For FEX to work on Arch Linux ARM you need an x86 system.
 
+This tutorial shows how to install an N64 emulator for playing games like Super Mario 64, but you should be able to substitute with any other x86 software you want to run (in theory.)
+
 On x13s:
 
 0. Install FEX from the AUR
