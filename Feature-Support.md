@@ -19,6 +19,7 @@ Features found on all devices featuring a given SoC
 | GPIO             | ?                 | 
 | USB-PD           | linux-firmware    |
 | WiFi             | linux-firmware    |
+| WWAN/5G          | see notes         |
 | 3.5mm jack       | see notes         |
 | Power management | see notes         | 
 | NVMe             | 5.19              | 
@@ -87,3 +88,11 @@ These modules need to be added into `/etc/mkinitcpio.conf`
 
 `nvme phy_qcom_qmp_pcie pcie_qcom i2c_hid_of i2c_qcom_geni leds_qcom_lpg pwm_bl qrtr pmic_glink_altmode gpio_sbu_mux phy_qcom_qmp_combo	panel-edp msm phy_qcom_edp`
 
+### WWAN / 5G
+This should work, you need to:
+- Ensure WWAN is enabled in the kernel config
+- Ensure linux can find your device `lspci | grep Foxconn` should return something like: `0004:01:00.0 Wireless controller [0d40]: Foxconn International, Inc. Device e0c3`
+- Ensure the fcc unlock symlink in `/etc/ModemManager/fcc-unlock.d` matches your device, so mine would look like `105b:e0c3: symbolic link to /usr/share/ModemManager/fcc-unlock.available.d/105b:e0c3` but yours might look different depending on your lspci output.
+- Ensure ModemManager is enabled and that the access point is configured like how it is in Windows.
+Further reading: https://wiki.archlinux.org/title/Mobile_broadband_modem
+ 
