@@ -44,7 +44,7 @@ Features found on all devices featuring a given SoC
 
 ### Audio
 speaker / headphone are working as of 6.2.0-rc7-next-20230210-0-x13s+ if you have:
-- [alsa-ucm-conf-x13s](https://github.com/ironrobin/x13s-alarm/tree/trunk/alsa-ucm-conf-x13s)
+- alsa-ucm-conf `pacman -S alsa-ucm-conf`
 - [x13s-firmware](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-firmware)
 
 PROTIP: internal speaker could be a little louder. to remedy this, you can (AT YOUR OWN RISK) go to alsamixer and play with SpkrRight PA and SpkrLeft PA values. I personally set them to 50.
