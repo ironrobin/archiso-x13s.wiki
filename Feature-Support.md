@@ -88,7 +88,7 @@ These modules need to be added into `/etc/mkinitcpio.conf`
 ### WWAN / 5G
 This should work, you need to:
 - Ensure WWAN is enabled in the kernel config
-- Ensure linux can find your device `lspci | grep Foxconn` should return something like: `0004:01:00.0 Wireless controller [0d40]: Foxconn International, Inc. Device e0c3`
+- Ensure linux can find your device `lspci | grep Foxconn` should return something like: `0004:01:00.0 Wireless controller [0d40]: Foxconn International, Inc. T99W175 5G Modem [Snapdragon X55] [105b:e0c3]`
 - Ensure the fcc unlock symlink in `/etc/ModemManager/fcc-unlock.d` matches your device, so mine would look like `105b:e0c3: symbolic link to /usr/share/ModemManager/fcc-unlock.available.d/105b:e0c3` but yours might look different depending on your lspci output.
 - Ensure ModemManager is enabled and that the access point is configured like how it is in Windows.
 Further reading: https://wiki.archlinux.org/title/Mobile_broadband_modem
