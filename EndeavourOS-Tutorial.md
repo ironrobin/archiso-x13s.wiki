@@ -21,7 +21,7 @@ They support ARM64, too. So let's see if we can get their installer script runni
     ```
 8. Trust my gpg key:
 ```
-pacman-key --recv-keys 6ED02751500A833A --keyserver pgp.mit.edu
+pacman-key --recv-keys 6ED02751500A833A
 pacman-key --lsign-key 6ED02751500A833A
 
 # Or just run the setup script
