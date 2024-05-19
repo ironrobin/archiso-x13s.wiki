@@ -52,7 +52,7 @@ ironrobin-setup
     4. Install grub: `grub-install --target=arm64-efi --efi-directory=/boot --bootloader-id=GRUB`
     3. `vim /etc/default/grub` Here we use vim to modify the grub default config:
         1. Edit `GRUB_DISTRIBUTOR="EndeavourOS"`
-        2. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 efi=noruntime pd_ignore_unused clk_ignore_unused"`
+        2. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 efi=noruntime clk_ignore_unused pd_ignore_unused iommu.passthrough=0 iommu.strict=0 arm64.nopauth"`
         3. For dual boot, uncomment `GRUB_DISABLE_OS_PROBER=false`
     4. Generate grub config file `grub-mkconfig -o /boot/grub/grub.cfg`
        Output should look like:
