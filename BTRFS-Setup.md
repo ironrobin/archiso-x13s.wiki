@@ -1,3 +1,5 @@
+⚠️ BTRFS is currently not supported in the current `linux-x13s` prebuilt kernel. Please provide your own kernel if you want to use BTRFS. ⚠️
+
 1. Create filesystem `mkfs.btrfs /dev/nvme0n1p4`
 2. Create subvolumes
 ```
