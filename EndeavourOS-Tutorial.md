@@ -60,7 +60,7 @@ ironrobin-setup
        ```
        Generating grub configuration file ...
        Found linux image: /boot/vmlinuz-linux
-       Found initrd image: /boot/initramfs-linux.img
+       Found initrd image: /boot/initramfs-linux-x13s.img
        ```
 14. Now take out the USB stick and reboot into your root partition. login is user: `root` password: `root`
     1. `cd /opt`
