@@ -53,6 +53,7 @@ ironrobin-setup
     3. `vim /etc/default/grub` Here we use vim to modify the grub default config:
         1. Edit `GRUB_DISTRIBUTOR="EndeavourOS"`
         2. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 efi=noruntime clk_ignore_unused pd_ignore_unused arm64.nopauth"`
+        3. Add `GRUB_EARLY_INITRD_LINUX_CUSTOM=initramfs-linux-x13s.img` so the config generator can find the initrd image
         3. For dual boot, uncomment `GRUB_DISABLE_OS_PROBER=false`
     4. Generate grub config file `grub-mkconfig -o /boot/grub/grub.cfg`
        Output should look like:
