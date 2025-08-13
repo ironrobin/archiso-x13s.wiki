@@ -73,4 +73,4 @@ ironrobin-setup
     4. `git clone https://github.com/endeavouros-arm/install-script.git`
     5. `cd install-script`
     6. `./endeavour-ARM-install-V2.X.sh`
-    7. Follow the instructions and configure EndeavourOS how you want it!
+    7. Follow the instructions and configure EndeavourOS how you want it! (Since I want this as a server, I chose Headless server environment)
