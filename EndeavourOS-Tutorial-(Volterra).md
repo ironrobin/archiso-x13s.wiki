@@ -1,13 +1,16 @@
 [EndeavourOS](https://endeavouros.com/) is a cool Arch-based distro.
 
-They support ARM64, too. So let's see if we can get their installer script running on an X13s. For now, IMO, the Windows is handy to keep around for firmware updates and webcam use. I want a to keep a small Windows partition and dual-boot EndeavourOS with grub.
+I installed EndeavourOS on an X13s a couple of years ago and like it. I still use it today. Recently I got a Windows Dev Kit 2023 aka Project Volterra, which has the same compute platform as the X13s, so let's put EndeavourOS on it.
 
 
-1. On another Linux box, download the [archiso installer](https://github.com/ironrobin/archiso-x13s/releases/tag/20230510).
-2. Flash a USB Stick with the installer media `dd bs=4M if=archlinuxarm-YYYY.MM.DD-aarch64.iso of=<DEV-TARGET> conv=fsync oflag=direct status=progress`
-3. Jack the USB into the X13s and boot it. Press F12 when you see the Lenovo logo appear and select your USB device to start.
-4. At this point you should have an arch linux shell. `ip a` should show a wireless adapter. Reboot if it doesn't.
-5. Connect to the internet: 
+1. On another Linux box, download the [archiso installer](https://github.com/ironrobin/archiso-x13s/releases/#latest).
+2. Flash a USB Stick with the installer media `dd bs=4M if=archlinuxarm-volterra-YYYY.MM.DD-aarch64.iso of=<DEV-TARGET> conv=fsync oflag=direct status=progress`
+3. Jack the USB into the WDK2023 and boot it. This already assumes you know how to change the boot order (see [jglathe's docs](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bringing-up-the-SnapDragon-Dev-Kit-for-Windows-with-Linux-%E2%80%90-*with*-working-display#to-get-it-to-boot-from-the-stick-or-card))
+4. At this point you should have an arch linux shell. (You can also SSH, but for that you need to build your own ISO, see [this commit](https://github.com/ironrobin/archiso-x13s/commit/df9076b948bd69fcdb01db65dc6b8cf89d369418)) 
+
+(If no ethernet) `ip a` should show a wireless adapter. Reboot if it doesn't.
+
+5. (If no ethernet) Connect to the internet: 
     1. `iwctl`
     2. `station wlan0 connect <your-wifi-ssid>`
     3. `exit`
@@ -16,8 +19,8 @@ They support ARM64, too. So let's see if we can get their installer script runni
     1. uncomment line: `#ParallelDownloads = 5` -> `ParallelDownloads = 5`
     2. add my repo in above the other repos, e.g., `core`
     ```
-    [ironrobin-x13s]
-    Server = https://github.com/ironrobin/x13s-alarm/releases/download/packages
+    [ironrobin-volterra]
+    Server = https://github.com/ironrobin/volterra-alarm/releases/download/packages
     ```
 8. Trust my gpg key:
 ```
@@ -42,7 +45,7 @@ ironrobin-setup
     2. `mkdir /mnt/boot`
     3. `mount /dev/nvme0n1p1 /mnt/boot`
 12. Bootstrap your mounted system
-    1. `pacstrap -K /mnt base linux-x13s alsa-ucm-conf grub git vim arch-install-scripts efibootmgr networkmanager network-manager-applet dialog os-prober mtools dosfstools base-devel archlinuxarm-keyring`
+    1. `pacstrap -K /mnt base linux-volterra volterra-firmware alsa-ucm-conf grub git vim arch-install-scripts efibootmgr networkmanager network-manager-applet dialog os-prober mtools dosfstools base-devel archlinuxarm-keyring`
     2. `cp /etc/pacman.conf /mnt/etc/pacman.conf`
     3. `genfstab -U /mnt >> /mnt/etc/fstab`
 12. Hop into the chroot, trust my keys again, and install a bootloader
@@ -55,7 +58,8 @@ ironrobin-setup
         2. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 efi=noruntime clk_ignore_unused pd_ignore_unused arm64.nopauth"`
         3. Add `GRUB_EARLY_INITRD_LINUX_CUSTOM=initramfs-linux-volterra.img` so the config generator can find the initrd image
         3. For dual boot, uncomment `GRUB_DISABLE_OS_PROBER=false`
-    4. Generate grub config file `grub-mkconfig -o /boot/grub/grub.cfg`
+    4. Add the following line to the end of `/etc/grub.d/40_custom`: `devicetree /sc8280xp-microsoft-blackrock.dtb`
+    5. Generate grub config file `grub-mkconfig -o /boot/grub/grub.cfg`
        Output should look like:
        ```
        Generating grub configuration file ...
