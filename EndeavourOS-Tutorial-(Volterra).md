@@ -6,7 +6,7 @@ I installed EndeavourOS on an X13s a couple of years ago and like it. I still us
 1. On another Linux box, download the [archiso installer](https://github.com/ironrobin/archiso-x13s/releases/#latest).
 2. Flash a USB Stick with the installer media `dd bs=4M if=archlinuxarm-volterra-YYYY.MM.DD-aarch64.iso of=<DEV-TARGET> conv=fsync oflag=direct status=progress`
 3. Jack the USB into the WDK2023 and boot it. This already assumes you know how to change the boot order (see [jglathe's docs](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bringing-up-the-SnapDragon-Dev-Kit-for-Windows-with-Linux-%E2%80%90-*with*-working-display#to-get-it-to-boot-from-the-stick-or-card))
-4. At this point you should have an arch linux shell. (PROTIP: You can do all of this with SSH, but for that you need to build your own ISO, see [this commit](https://github.com/ironrobin/archiso-x13s/commit/df9076b948bd69fcdb01db65dc6b8cf89d369418)) 
+4. At this point you should have an arch linux shell. (PROTIP: You can do all of this over SSH, but for that you need to build your own ISO, see [this commit](https://github.com/ironrobin/archiso-x13s/commit/df9076b948bd69fcdb01db65dc6b8cf89d369418)) 
 
    1. **If no ethernet** `ip a` should show a wireless adapter. Reboot if it doesn't.
 
