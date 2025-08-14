@@ -43,8 +43,8 @@ Features found on all devices featuring a given SoC
 | Neural Engine    | ?                 | 
 
 ### Audio
-speaker / headphone are working as of 6.2.0-rc7-next-20230210-0-x13s+ if you have:
-- alsa-ucm-conf `pacman -S alsa-ucm-conf`
+speaker / headphone are working with linux-x13s if you have:
+- `pacman -S alsa-ucm-conf`
 - `pacman -S linux-firmware linux-firmware-qcom`
 
 *mic still not working*
