@@ -26,7 +26,7 @@ Features found on all devices featuring a given SoC
 | SPI              | ?                 | 
 | SPI NOR          | ?                 | 
 | Primary display  | linux-x13s        |
-| Touchscreen      | see notes         |
+| Touchscreen      | linux-x13s        |
 | DCP              | ?                 | 
 | DP Alt Mode      | linux-x13s        | 
 | USB2             | 5.19              | 
@@ -62,9 +62,6 @@ ExecStartPre=/bin/bash -c 'sleep 5 && yes | btmgmt public-addr 00:24:81:17:62:36
 ExecStart=
 ExecStart=/usr/lib/bluetooth/bluetoothd
 ```
-
-### Touch screen
-There is some probe defer issue to get touch screen bound to i2c_hid_of driver. To workaround install [x13s-touchscreen-udev](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-touchscreen-udev)
 
 ### Full disk encryption
 These modules need to be added into `/etc/mkinitcpio.conf`
