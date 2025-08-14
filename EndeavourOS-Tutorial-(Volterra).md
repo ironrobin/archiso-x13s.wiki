@@ -74,3 +74,4 @@ ironrobin-setup
     5. `cd install-script`
     6. `./endeavour-ARM-install-V2.X.sh`
     7. Follow the instructions and configure EndeavourOS how you want it! (Since I want this as a server, I chose Headless server environment)
+    8. For fun: `sudo pacman -S eos-hooks` to get EndeavorOS fastfetch output
