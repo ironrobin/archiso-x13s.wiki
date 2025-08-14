@@ -21,7 +21,7 @@ Features found on all devices featuring a given SoC
 | WiFi             | linux-firmware    |
 | WWAN/5G          | see notes         |
 | 3.5mm jack       | see notes         |
-| Power management | see notes         | 
+| Power management | linux-x13s        | 
 | NVMe             | 5.19              | 
 | SPI              | ?                 | 
 | SPI NOR          | ?                 | 
@@ -48,13 +48,6 @@ speaker / headphone are working as of 6.2.0-rc7-next-20230210-0-x13s+ if you hav
 - [x13s-firmware](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-firmware)
 
 *mic still not working*
-
-### Power
-To get power management and battery working fully you need the following dependencies which are available in the AUR:
-- [qrtr](https://aur.archlinux.org/packages/qrtr-git)
-- [pd-mapper](https://aur.archlinux.org/packages/pd-mapper-git)
-
-`sudo systemctl enable --now pd-mapper`
 
 ### Bluetooth
 working as of [kernel 6.2.0-rc7](https://github.com/ironrobin/x13s-alarm/tree/trunk/linux-x13s), install [firmware](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-firmware) and set an address with btmgmt. e.g., `sudo btmgmt public-addr F4:A8:0D:30:A3:47`
