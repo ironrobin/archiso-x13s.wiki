@@ -28,7 +28,7 @@ Features found on all devices featuring a given SoC
 | Primary display  | linux-x13s        |
 | Touchscreen      | see notes         |
 | DCP              | ?                 | 
-| DP Alt Mode      | see notes         | 
+| DP Alt Mode      | linux-x13s        | 
 | USB2             | 5.19              | 
 | USB3             | 5.19              | 
 | SMC              | ?                 | 
@@ -69,10 +69,6 @@ ExecStartPre=/bin/bash -c 'sleep 5 && yes | btmgmt public-addr 00:24:81:17:62:36
 ExecStart=
 ExecStart=/usr/lib/bluetooth/bluetoothd
 ```
-
-### DP Alt Mode
-Should mostly Just Work with linux-x13s kernel, but if you use GNOME with wayland, there is an open bug:
-- https://gitlab.gnome.org/GNOME/mutter/-/issues/2398
 
 ### Touch screen
 There is some probe defer issue to get touch screen bound to i2c_hid_of driver. To workaround install [x13s-touchscreen-udev](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-touchscreen-udev)
