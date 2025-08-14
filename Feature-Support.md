@@ -39,7 +39,7 @@ Features found on all devices featuring a given SoC
 | Video Decoder    | 6.3               | 
 | Video Encoder    | WIP               |
 | VA-API           | WIP               | 
-| GPU              | see notes         | 
+| GPU              | linux-x13s+linux-firmware+linux-firmware-qcom       | 
 | Neural Engine    | ?                 | 
 
 ### Audio
@@ -72,9 +72,6 @@ ExecStart=/usr/lib/bluetooth/bluetoothd
 
 ### Touch screen
 There is some probe defer issue to get touch screen bound to i2c_hid_of driver. To workaround install [x13s-touchscreen-udev](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-touchscreen-udev)
-
-### GPU
-working as of kernel [6.2.0-rc7](https://github.com/ironrobin/x13s-alarm/tree/trunk/linux-x13s), just install [this patched mesa](https://github.com/ironrobin/x13s-alarm/tree/trunk/mesa-a690) and [the firmware](https://github.com/ironrobin/x13s-alarm/tree/trunk/x13s-firmware) 
 
 ### Full disk encryption
 These modules need to be added into `/etc/mkinitcpio.conf`
