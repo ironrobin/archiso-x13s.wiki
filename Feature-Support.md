@@ -55,6 +55,11 @@ working as of [kernel 6.2.0-rc7](https://github.com/ironrobin/x13s-alarm/tree/tr
 To make it just work, copy this file to `/etc/systemd/system/bluetooth.service.d/override.conf`
 (It is courteous to use your own public-addr, put a random string of numbers to make it unique.)
 
+There is an open issue in bluez:
+https://github.com/bluez/bluez/issues/1319
+
+A workaround may be to downgrade to 5.82-1.
+
 ```
 [Service]
 ExecStartPre=/bin/bash -c 'sleep 5 && yes | btmgmt public-addr 00:24:81:17:62:36'
