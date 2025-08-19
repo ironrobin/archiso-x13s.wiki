@@ -6,6 +6,7 @@ btrfs su cr /mnt/@
 btrfs su cr /mnt/@home
 btrfs su cr /mnt/@log
 btrfs su cr /mnt/@cache
+btrfs su cr /mnt/@snapshots
 umount /mnt
 ```
 3. Mount Subvolumes
