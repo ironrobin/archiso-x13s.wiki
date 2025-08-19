@@ -13,10 +13,13 @@ umount /mnt
 3. Mount Subvolumes
 ```
 FLAGS=defaults,compress=lzo,noatime,commit=120
-mount -o $FLAGS,subvol=@ /dev/nvme0n1p4 /mnt
-mkdir -p /mnt/{boot,home,var/log,var/cache}
-mount -o $FLAGS,subvol=@home /dev/nvme0n1p4 /mnt/home
-mount -o $FLAGS,subvol=@log /dev/nvme0n1p4 /mnt/var/log
-mount -o $FLAGS,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
-mount /dev/nvme0n1p1 /mnt/boot
+mount -o $FLAGS,subvolid=256,subvol=@ /dev/nvme0n1p4 /mnt
+mkdir -p /mnt/{.btrfsroot,efi,boot,home,var/log,var/cache}
+mount -o $FLAGS,subvolid=257,subvol=@home /dev/nvme0n1p4 /mnt/home
+mount -o $FLAGS,subvolid=258,subvol=@log /dev/nvme0n1p4 /mnt/var/log
+mount -o $FLAGS,subvolid=259,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
+mount -o $FLAGS,subvolid=5,subvol=/ /dev/nvme0n1p4 /mnt/.btrfsroot
+# EFI
+mount /dev/nvme0n1p1 /mnt/efi
+
 ```
