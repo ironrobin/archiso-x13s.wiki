@@ -17,6 +17,7 @@ mkdir -p /mnt/{.btrfsroot,.snapshots,efi,boot,home,var/log,var/cache}
 mount -o $FLAGS,subvol=@home /dev/nvme0n1p4 /mnt/home
 mount -o $FLAGS,subvol=@log /dev/nvme0n1p4 /mnt/var/log
 mount -o $FLAGS,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
+# Needed for https://github.com/jrabinow/snapper-rollback
 mount -o $FLAGS,subvol=@snapshots /dev/nvme0n1p4 /mnt/.snapshots
 mount -o $FLAGS,subvolid=5,subvol=/ /dev/nvme0n1p4 /mnt/.btrfsroot
 # EFI
