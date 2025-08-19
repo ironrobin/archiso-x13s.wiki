@@ -12,7 +12,7 @@ umount /mnt
 ```
 FLAGS=defaults,compress=lzo,noatime,commit=120
 mount -o $FLAGS,subvol=@ /dev/nvme0n1p4 /mnt
-mkdir -p /mnt/{.btrfsroot,efi,boot,home,var/log,var/cache}
+mkdir -p /mnt/{.btrfsroot,.snapshots,efi,boot,home,var/log,var/cache}
 mount -o $FLAGS,subvol=@home /dev/nvme0n1p4 /mnt/home
 mount -o $FLAGS,subvol=@log /dev/nvme0n1p4 /mnt/var/log
 mount -o $FLAGS,subvol=@cache /dev/nvme0n1p4 /mnt/var/cache
