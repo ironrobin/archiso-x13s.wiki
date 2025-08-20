@@ -26,5 +26,7 @@ mount /dev/nvme0n1p1 /mnt/efi
 ```
 
 Helpful BTRFS packages for snapshots: 
-`pacman -S grub-btrfs inotify-tools snapper snap-pac`
-`yay -S snapper-rollback`
+```
+pacman -S grub-btrfs inotify-tools snapper snap-pac
+yay -S snapper-rollback
+```
