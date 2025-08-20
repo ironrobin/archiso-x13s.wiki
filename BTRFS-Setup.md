@@ -30,3 +30,4 @@ Helpful BTRFS packages for snapshots:
 pacman -S grub-btrfs inotify-tools snapper snap-pac
 yay -S snapper-rollback
 ```
+Nice video tutorials on snapper and BTRFS: https://youtu.be/FiK1cGbyaxs?si=ytLWv4Y2Xso95m-n
