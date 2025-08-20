@@ -24,3 +24,7 @@ mount -o $FLAGS,subvolid=5,subvol=/ /dev/nvme0n1p4 /mnt/.btrfsroot
 mount /dev/nvme0n1p1 /mnt/efi
 
 ```
+
+Helpful BTRFS packages for snapshots: 
+`pacman -S grub-btrfs inotify-tools snapper snap-pac`
+`yay -S snapper-rollback`
