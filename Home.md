@@ -6,3 +6,4 @@ dmi information from Vendor and Product and board name fields:
 - 21BX0008US is 16GB + wwan 5g + 1TB;
 - 21BX0008US is is 16GB + wwan 5g + 512gb; and
 - 21BXCTO1WWCA1 is the non touch, 8gb.
+- 21BX-000WSP, 16GB + wwan 5g + 256GB nvme, no touch screen (SP for Spanish keyboard)
