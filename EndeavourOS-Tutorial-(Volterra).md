@@ -70,7 +70,7 @@ ironrobin-setup
     1. `cd /opt`
     2.  Connect to internet `sudo systemctl enable --now NetworkManager` and `nmtui` to choose your Wi-Fi connection
     3.  Sync datetime `timedatectl set-ntp true`
-    4. `git clone https://github.com/endeavouros-arm/install-script.git`
+    4. `git clone https://github.com/ironrobin/install-script.git`
     5. `cd install-script`
     6. `./endeavour-ARM-install-V2.X.sh`
     7. Follow the instructions and configure EndeavourOS how you want it! (Since I want this as a server, I chose Headless server environment)
