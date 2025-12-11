@@ -8,9 +8,7 @@ They support ARM64, too. So let's see if we can get their installer script runni
 3. Jack the USB into the X13s and boot it. Press F12 when you see the Lenovo logo appear and select your USB device to start.
 4. At this point you should have an arch linux shell. `ip a` should show a wireless adapter. Reboot if it doesn't.
 5. Connect to the internet: 
-    1. `iwctl`
-    2. `station wlan0 connect <your-wifi-ssid>`
-    3. `exit`
+    1. `iwctl station wlan0 connect <your-wifi-ssid>`
 6. Sync datetime `timedatectl set-ntp true`
 7. in pacman.conf:
     1. uncomment line: `#ParallelDownloads = 5` -> `ParallelDownloads = 5`
