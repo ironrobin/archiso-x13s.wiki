@@ -26,7 +26,6 @@ They support ARM64, too. So let's see if we can get their installer script runni
     3. `mount /dev/nvme0n1p1 /mnt/boot`
 12. Bootstrap your mounted system
     1. `x13s-pacstrap /mnt base linux-x13s linux-firmware alsa-ucm-conf grub git vim arch-install-scripts efibootmgr networkmanager network-manager-applet dialog os-prober mtools dosfstools base-devel wget`
-    2. `cp /etc/pacman.conf /mnt/etc/pacman.conf`
     3. `genfstab -U /mnt >> /mnt/etc/fstab`
 12. Hop into the chroot, trust my keys again, and install a bootloader
     1. `arch-chroot /mnt`
