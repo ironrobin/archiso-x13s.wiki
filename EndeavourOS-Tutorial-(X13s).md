@@ -52,6 +52,7 @@ They support ARM64, too. So let's see if we can get their installer script runni
     5. `cd install-script`
     6. `./endeavour-ARM-install-V2.X.sh`
     7. Follow the instructions and configure EndeavourOS how you want it!
+    8. For fun: sudo pacman -S eos-hooks to get EndeavorOS fastfetch output
 
 
 
