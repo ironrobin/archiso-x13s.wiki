@@ -15,21 +15,6 @@ I installed EndeavourOS on an X13s a couple of years ago and like it. I still us
     2. `station wlan0 connect <your-wifi-ssid>`
     3. `exit`
 6. Sync datetime `timedatectl set-ntp true`
-7. in pacman.conf:
-    1. uncomment line: `#ParallelDownloads = 5` -> `ParallelDownloads = 5`
-    2. add my repo in above the other repos, e.g., `core`
-    ```
-    [ironrobin-volterra]
-    Server = https://github.com/ironrobin/volterra-alarm/releases/download/packages
-    ```
-8. Trust my gpg key:
-```
-pacman-key --recv-keys 6ED02751500A833A
-pacman-key --lsign-key 6ED02751500A833A
-
-# Or just run the setup script
-ironrobin-setup
-```
 9. Sync repos `pacman -Sy`
 10. Prepare root partition on internal storage device:
     1. `parted /dev/nvme0n1`
