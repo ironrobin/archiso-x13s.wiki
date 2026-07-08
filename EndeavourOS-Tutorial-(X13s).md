@@ -29,7 +29,6 @@ They support ARM64, too. So let's see if we can get their installer script runni
     3. `genfstab -U /mnt >> /mnt/etc/fstab`
 12. Hop into the chroot, trust my keys again, and install a bootloader
     1. `arch-chroot /mnt`
-    2. Repeat steps in step 8 to trust my gpg key
     3. Give root user a password using `passwd` command. I am choosing `root` so the credentials are `root`/`root`
     4. Install grub: `grub-install --target=arm64-efi --efi-directory=/boot --bootloader-id=GRUB`
     3. `vim /etc/default/grub` Here we use vim to modify the grub default config:
