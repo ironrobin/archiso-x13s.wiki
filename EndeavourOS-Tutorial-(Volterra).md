@@ -10,10 +10,9 @@ I installed EndeavourOS on an X13s a couple of years ago and like it. I still us
 
    1. **If no ethernet** `ip a` should show a wireless adapter.
 
-5. **If no ethernet** Connect to the internet: 
-    1. `iwctl`
-    2. `station wlan0 connect <your-wifi-ssid>`
-    3. `exit`
+5. **If no ethernet** Connect to the internet: `iwctl station wlan0 connect <your-wifi-ssid>`
+
+
 6. Sync datetime `timedatectl set-ntp true`
 9. Sync repos `pacman -Sy`
 10. Prepare root partition on internal storage device:
