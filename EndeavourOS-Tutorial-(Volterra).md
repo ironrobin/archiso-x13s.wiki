@@ -30,7 +30,6 @@ I installed EndeavourOS on an X13s a couple of years ago and like it. I still us
     3. `mount /dev/nvme0n1p1 /mnt/boot`
 12. Bootstrap your mounted system
     1. `volterra-pacstrap /mnt base linux-volterra volterra-firmware alsa-ucm-conf grub git vim arch-install-scripts efibootmgr networkmanager network-manager-applet dialog os-prober mtools dosfstools base-devel wget`
-    2. `cp /etc/pacman.conf /mnt/etc/pacman.conf`
     3. `genfstab -U /mnt >> /mnt/etc/fstab`
 12. Hop into the chroot, trust my keys again, and install a bootloader
     1. `arch-chroot /mnt`
