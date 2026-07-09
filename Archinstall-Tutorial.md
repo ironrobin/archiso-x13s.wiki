@@ -1,9 +1,9 @@
-We now have [Archinstall](https://wiki.archlinux.org/title/Archinstall) support!
+We now have experimental [Archinstall](https://wiki.archlinux.org/title/Archinstall) support!
 
 It's easier than ever to use archinstall and install any Arch Linux profile you want on your X13s: desktop environment, minimal server, you name it.
 
 0. Make sure "Linux" option is enabled in the BIOS
-1. On another Linux box, download the [archiso installer](https://github.com/ironrobin/archiso-x13s/releases/#latest).
+1. On another Linux box, download the [archinstall-alpha-v1 archiso installer](https://github.com/ironrobin/archiso-x13s/releases/tag/archinstall-alpha-v1).
 2. Flash a USB Stick with the installer media `dd bs=4M if=archlinux-*--YYYY.MM.DD-aarch64.iso of=<DEV-TARGET> conv=fsync oflag=direct status=progress`
 3. Jack the USB into the X13s and boot it. Press F12 when you see the Lenovo logo appear and select your USB device to start.
 4. Let it copy to ram. At this point you should have an Arch Linux shell. `ip a` should show a wireless adapter.
@@ -28,13 +28,14 @@ Inspect it closely. Make sure you choose `linux-dtbs` `linux-firmware-qcom` and 
        ```
        Generating grub configuration file ...
        Found linux image: /boot/vmlinuz-linux
-       Found initrd image: /boot/initramfs-linux.img
-14. Find your dtb path: `find /usr/lib/modules -path "*/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb"`
-15. Copy your dtb to the root of your EFI partition: **for me** it was `cp /usr/lib/modules/7.1.3-arch1-1/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb /boot`
-16. In pacman.conf, remove ironrobin repo, you won't need it anymore (yay upstream!)
-17. Add Arch Ports public signing key (protip: you can do this after booting into your system for copy/paste)
+       Found initr d image: /boot/initramfs-linux.img
+14. BIOS expects a dtb the root of the EFI partition. Find dtb path: `find /usr/lib/modules -path "*/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb"`
+15. Copy dtb to the root of your EFI partition: **for me** it was `cp /usr/lib/modules/7.1.3-arch1-1/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb /boot`
+16. In `/etc/pacman.conf`, remove the ironrobin-x13s repo entry. You won't need it anymore (yay upstream!)
+17. Add Arch Ports public signing key (**protip**: you can do this after booting into your system for copy/paste)
 ```
 wget -O - https://arch-linux-repo.drzee.net/arch/extra/os/aarch64/public.key | sudo pacman-key --add -
 sudo pacman-key --lsign-key 0CF25682E6BA0751
+pacman -Syy
 ```
-14. exit the chroot and reboot into your fresh new system
+18. exit the chroot and reboot into your fresh new system
