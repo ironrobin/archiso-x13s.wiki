@@ -32,7 +32,7 @@ Inspect it closely. Make sure you choose `linux-dtbs` `linux-firmware-qcom` and 
 14. Find your dtb path: `find /usr/lib/modules -path "*/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb"`
 15. Copy your dtb to the root of your EFI partition: **for me** it was `cp /usr/lib/modules/7.1.3-arch1-1/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb /boot`
 16. In pacman.conf, remove ironrobin repo, you won't need it anymore (yay upstream!)
-17. Add Arch Ports public signing key
+17. Add Arch Ports public signing key (protip: you can do this after booting into your system for copy/paste)
 ```
 wget -O - https://arch-linux-repo.drzee.net/arch/extra/os/aarch64/public.key | sudo pacman-key --add -
 sudo pacman-key --lsign-key 0CF25682E6BA0751
