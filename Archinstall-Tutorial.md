@@ -28,7 +28,7 @@ Inspect it closely. Make sure you choose `linux-dtbs` `linux-firmware-qcom` and 
        ```
        Generating grub configuration file ...
        Found linux image: /boot/vmlinuz-linux
-       Found initr d image: /boot/initramfs-linux.img
+       Found initrd image: /boot/initramfs-linux.img
 14. BIOS expects a dtb the root of the EFI partition. Find dtb path: `find /usr/lib/modules -path "*/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb"`
 15. Copy dtb to the root of your EFI partition: **for me** it was `cp /usr/lib/modules/7.1.3-arch1-1/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb /boot`
 16. In `/etc/pacman.conf`, remove the ironrobin-x13s repo entry. You won't need it anymore (yay upstream!)
