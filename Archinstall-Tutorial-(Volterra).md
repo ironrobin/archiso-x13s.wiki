@@ -31,7 +31,7 @@ Inspect it closely. Make sure you choose `linux-dtbs` `linux-firmware-qcom` and 
        Found initrd image: /boot/initramfs-linux.img
 14. BIOS expects a dtb the root of the EFI partition. Find dtb path: `find /usr/lib/modules -path "*/dtb/qcom/sc8280xp-microsoft-blackrock.dtb"`
 15. Copy dtb to the root of your EFI partition: **for me** it was `cp /usr/lib/modules/7.1.3-arch1-1/dtb/qcom/sc8280xp-microsoft-blackrock.dtb /boot`
-16. In `/etc/pacman.conf`, remove the ironrobin-x13s repo entry. You won't need it anymore (yay upstream!)
+16. Add the following line to the end of `/etc/grub.d/40_custom`: `devicetree /sc8280xp-microsoft-blackrock.dtb`
 17. Add Arch Ports public signing key (**protip**: you can do this after booting into your system for copy/paste)
 ```
 wget -O - https://arch-linux-repo.drzee.net/arch/extra/os/aarch64/public.key | sudo pacman-key --add -
