@@ -20,7 +20,7 @@ Inspect it closely. Make sure you choose `linux-dtbs` `linux-firmware-qcom` and 
 12. `vim /etc/default/grub` Here we use vim to modify the grub default config:
         
 
-        1. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet clk_ignore_unused pd_ignore_unused arm64.nopauth systemd.mask=tpm2.target"`
+        1. Edit `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet efi=noruntime clk_ignore_unused pd_ignore_unused arm64.nopauth systemd.mask=tpm2.target"`
         2. For dual boot, uncomment `GRUB_DISABLE_OS_PROBER=false`
     
 13. Generate grub config file `grub-mkconfig -o /boot/grub/grub.cfg`
